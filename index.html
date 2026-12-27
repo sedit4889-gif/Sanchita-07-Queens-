@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanchita Free Fire Queen 😂</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+ font-family:Arial,sans-serif;
+ color:white;
+ text-align:center;
+ background:linear-gradient(135deg,#090019,#27004b,#650052);
+}
+.container{
+ width:100%;
+ max-width:430px;
+ padding:27px 20px;
+ border-radius:22px;
+ background:#ffffff12;
+ border:1px solid #ffffff35;
+ box-shadow:0 0 30px #a000ff55;
+}
+h1{color:#ffcc00;font-size:27px}
+h2{color:#ffcc00}
+p{line-height:1.7;color:#eee}
+button{
+ width:100%;
+ padding:15px;
+ margin-top:14px;
+ border:0;
+ border-radius:12px;
+ background:linear-gradient(90deg,#ffcf00,#ff6900);
+ color:#170b00;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+select{
+ width:100%;
+ padding:14px;
+ border-radius:10px;
+ margin-top:12px;
+ font-size:15px;
+}
+.hidden{display:none}
+.progress{
+ height:7px;
+ background:#555;
+ border-radius:10px;
+ margin:15px 0;
+}
+.bar{
+ height:7px;
+ width:0%;
+ background:#ffcc00;
+ border-radius:10px;
+ transition:.3s;
+}
+.prize-img{
+ width:100%;
+ border-radius:15px;
+ border:3px solid #ffcc00;
+ margin:15px 0;
+}
+a{color:#ffcc00;font-weight:bold}
+.footer{font-size:13px;margin-top:25px;color:#aaa}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="welcome">
+<h1>🔥 HELLO SANCHITA 🔥</h1>
+<p>
+Welcome to Free Fire Queen Test! 👑<br><br>
+Aaj pata chalega tum kitni badi Free Fire player ho! 😂<br><br>
+Ready ho Sanchita?
+</p>
+<button onclick="startQuiz()">START THE TEST 🚀</button>
+</div>
+
+<div id="quiz" class="hidden">
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p id="count">QUESTION 1/4</p>
+<h2 id="question"></h2>
+<select id="answer"></select>
+<button onclick="nextQuestion()">NEXT ➜</button>
+</div>
+
+<div id="compliment" class="hidden">
+<h1>👑 CONGRATULATIONS SANCHITA 👑</h1>
+<p>
+OMG! 😍<br><br>
+Tum toh Free Fire ki sabse cute Queen nikli! ❤️<br><br>
+Tumhari skills dekhkar enemies bhi darr jaate honge! 😂<br><br>
+Tumhari cuteness ka koi competition nahi...<br>
+Aur tumhari noobness ka bhi nahi! 🤣<br><br>
+Tumhare liye ek special surprise hai! 🎁
+</p>
+<button onclick="claimPrize()">🎁 CLAIM YOUR PRIZE</button>
+</div>
+
+<div id="result" class="hidden">
+<h1>🤣 OHH SANCHITA!!!</h1>
+<h2>YOUR REALITY CHECK 😂</h2>
+<p>
+Itni der se Queen ban rahi thi...<br>
+Ab apna asli gift dekho! 🤣🤣
+</p>
+
+<img src="Sanchita1234.jpg" class="prize-img" alt="Sanchita">
+
+<h2>🎵 SPECIAL SONG FOR YOU 🎵</h2>
+<audio controls autoplay style="width:100%">
+<source src="0-7_ki_queen2.mp3" type="audio/mpeg">
+Your browser does not support audio.
+</audio>
+
+<p>
+😂 Sanchita Noobdi Noobdi!<br>
+Ghop Ghop Ghop! 🤣
+</p>
+
+<h1>THANK YOU SANCHITA 😂❤️</h1>
+</div>
+
+<div class="footer">
+Created with 😂 by
+<a href="https://www.instagram.com/be.like_sahil?avpt=MTF3eWhrZ3o1NWdzeQ==" target="_blank">
+@be.like_sahil
+</a>
+</div>
+
+</div>
+
+<script>
+
+const questions=[
+{
+q:"🎮 Favourite Free Fire Gun Konsi Hai?",
+options:["MP40 🔥","M1887 💀","AWM 🎯","UMP 😎","M1014 😂"]
+},
+{
+q:"👑 Favourite Free Fire Character?",
+options:["Alok","Kelly","Chrono","Dimitri","DJ Alok OP 😂"]
+},
+{
+q:"🗺️ Best Free Fire Map Konsa Hai?",
+options:["Bermuda","Purgatory","Kalahari","Alpine","Nexterra"]
+},
+{
+q:"🐾 Best Free Fire Pet Konsa Hai?",
+options:["Mr. Waggor","Falco","Dreki","Rockie","Panda 🐼"]
+}
+];
+
+let current=0;
+let answers=[];
+
+function startQuiz(){
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ showQuestion();
+}
+
+function showQuestion(){
+ let q=questions[current];
+ document.getElementById("count").innerText=
+ "QUESTION "+(current+1)+"/4";
+ document.getElementById("question").innerText=q.q;
+
+ let select=document.getElementById("answer");
+ select.innerHTML='<option value="">Choose your answer</option>';
+
+ q.options.forEach(option=>{
+  let opt=document.createElement("option");
+  opt.value=option;
+  opt.innerText=option;
+  select.appendChild(opt);
+ });
+
+ document.getElementById("bar").style.width=
+ (current/4*100)+"%";
+}
+
+function nextQuestion(){
+ let answer=document.getElementById("answer").value;
+
+ if(!answer){
+  alert("Sanchita! Pehle answer toh do 😂");
+  return;
+ }
+
+ answers.push(answer);
+ current++;
+
+ if(current<questions.length){
+  showQuestion();
+ }else{
+  document.getElementById("bar").style.width="100%";
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("compliment").classList.remove("hidden");
+ }
+}
+
+function claimPrize(){
+ document.getElementById("compliment").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+
+ let audio=document.querySelector("audio");
+ audio.play().catch(()=>{
+  alert("Surprise ready hai! Song play karne ke liye Play button dabao 😂");
+ });
+}
+
+</script>
+
+</body>
+</html>
