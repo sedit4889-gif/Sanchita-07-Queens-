@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,42 +8,47 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  min-height:100vh;
  display:flex;
  justify-content:center;
  align-items:center;
- padding:20px;
+ padding:18px;
  font-family:Arial,sans-serif;
  color:white;
  text-align:center;
- background:linear-gradient(135deg,#090019,#27004b,#650052);
+ background:linear-gradient(135deg,#080018,#300052,#75004e);
 }
+
 .container{
  width:100%;
  max-width:430px;
- padding:27px 20px;
+ padding:25px 20px;
  border-radius:22px;
  background:#ffffff12;
- border:1px solid #ffffff35;
- box-shadow:0 0 30px #a000ff55;
+ border:1px solid #ffffff40;
+ box-shadow:0 0 30px #bd00ff55;
 }
+
 h1{color:#ffcc00;font-size:27px}
 h2{color:#ffcc00}
 p{line-height:1.7;color:#eee}
+
 button{
  width:100%;
  padding:15px;
- margin-top:14px;
+ margin-top:13px;
  border:0;
  border-radius:12px;
- background:linear-gradient(90deg,#ffcf00,#ff6900);
- color:#170b00;
+ background:linear-gradient(90deg,#ffcf00,#ff6500);
+ color:#160900;
  font-size:16px;
  font-weight:bold;
  cursor:pointer;
 }
+
 select{
  width:100%;
  padding:14px;
@@ -50,13 +56,16 @@ select{
  margin-top:12px;
  font-size:15px;
 }
-.hidden{display:none}
+
+.hidden{display:none!important}
+
 .progress{
  height:7px;
  background:#555;
  border-radius:10px;
  margin:15px 0;
 }
+
 .bar{
  height:7px;
  width:0%;
@@ -64,14 +73,36 @@ select{
  border-radius:10px;
  transition:.3s;
 }
+
 .prize-img{
  width:100%;
  border-radius:15px;
  border:3px solid #ffcc00;
  margin:15px 0;
 }
-a{color:#ffcc00;font-weight:bold}
-.footer{font-size:13px;margin-top:25px;color:#aaa}
+
+audio{
+ width:100%;
+ margin-top:15px;
+}
+
+.footer{
+ font-size:13px;
+ margin-top:25px;
+ color:#aaa;
+}
+
+a{
+ color:#ffcc00;
+ font-weight:bold;
+ text-decoration:none;
+}
+
+.status{
+ font-size:14px;
+ color:#ffcc00;
+ margin-top:12px;
+}
 </style>
 </head>
 
@@ -79,26 +110,46 @@ a{color:#ffcc00;font-weight:bold}
 
 <div class="container">
 
+<!-- WELCOME PAGE -->
+
 <div id="welcome">
 <h1>🔥 HELLO SANCHITA 🔥</h1>
+
 <p>
 Welcome to Free Fire Queen Test! 👑<br><br>
 Aaj pata chalega tum kitni badi Free Fire player ho! 😂<br><br>
 Ready ho Sanchita?
 </p>
+
 <button onclick="startQuiz()">START THE TEST 🚀</button>
 </div>
 
+
+<!-- QUIZ PAGE -->
+
 <div id="quiz" class="hidden">
-<div class="progress"><div class="bar" id="bar"></div></div>
-<p id="count">QUESTION 1/4</p>
-<h2 id="question"></h2>
-<select id="answer"></select>
-<button onclick="nextQuestion()">NEXT ➜</button>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
 </div>
 
+<p id="count">QUESTION 1/4</p>
+
+<h2 id="question"></h2>
+
+<select id="answer"></select>
+
+<button onclick="nextQuestion()">NEXT ➜</button>
+
+</div>
+
+
+<!-- COMPLIMENT PAGE -->
+
 <div id="compliment" class="hidden">
+
 <h1>👑 CONGRATULATIONS SANCHITA 👑</h1>
+
 <p>
 OMG! 😍<br><br>
 Tum toh Free Fire ki sabse cute Queen nikli! ❤️<br><br>
@@ -107,32 +158,58 @@ Tumhari cuteness ka koi competition nahi...<br>
 Aur tumhari noobness ka bhi nahi! 🤣<br><br>
 Tumhare liye ek special surprise hai! 🎁
 </p>
-<button onclick="claimPrize()">🎁 CLAIM YOUR PRIZE</button>
+
+<button onclick="claimPrize()">
+🎁 CLAIM YOUR PRIZE
+</button>
+
 </div>
 
+
+<!-- FINAL PRIZE PAGE -->
+
 <div id="result" class="hidden">
+
 <h1>🤣 OHH SANCHITA!!!</h1>
+
 <h2>YOUR REALITY CHECK 😂</h2>
+
 <p>
 Itni der se Queen ban rahi thi...<br>
 Ab apna asli gift dekho! 🤣🤣
 </p>
 
-<img src="Sanchita1234.jpg" class="prize-img" alt="Sanchita">
+<img
+src="Sanchita1234.jpg"
+class="prize-img"
+alt="Sanchita Surprise Image"
+>
 
 <h2>🎵 SPECIAL SONG FOR YOU 🎵</h2>
-<audio controls autoplay style="width:100%">
-<source src="0-7_ki_queen2.mp3" type="audio/mpeg">
+
+<p>0-7 KI QUEEN 😂🔥</p>
+
+<audio id="mySong" controls preload="auto">
+<source src="./0-7_ki_queen2.mp3" type="audio/mpeg">
 Your browser does not support audio.
 </audio>
 
-<p>
-😂 Sanchita Noobdi Noobdi!<br>
-Ghop Ghop Ghop! 🤣
+<button onclick="playSong()">
+▶ PLAY SONG 😂
+</button>
+
+<button onclick="pauseSong()">
+⏸ PAUSE SONG
+</button>
+
+<p id="status" class="status">
+Your funny song is ready! 😂
 </p>
 
-<h1>THANK YOU SANCHITA 😂❤️</h1>
+<h1>THANK YOU SANCHITA ❤️</h1>
+
 </div>
+
 
 <div class="footer">
 Created with 😂 by
@@ -142,6 +219,7 @@ Created with 😂 by
 </div>
 
 </div>
+
 
 <script>
 
@@ -165,7 +243,6 @@ options:["Mr. Waggor","Falco","Dreki","Rockie","Panda 🐼"]
 ];
 
 let current=0;
-let answers=[];
 
 function startQuiz(){
  document.getElementById("welcome").classList.add("hidden");
@@ -174,18 +251,22 @@ function startQuiz(){
 }
 
 function showQuestion(){
+
  let q=questions[current];
+
  document.getElementById("count").innerText=
  "QUESTION "+(current+1)+"/4";
+
  document.getElementById("question").innerText=q.q;
 
  let select=document.getElementById("answer");
+
  select.innerHTML='<option value="">Choose your answer</option>';
 
  q.options.forEach(option=>{
   let opt=document.createElement("option");
   opt.value=option;
-  opt.innerText=option;
+  opt.textContent=option;
   select.appendChild(opt);
  });
 
@@ -194,6 +275,7 @@ function showQuestion(){
 }
 
 function nextQuestion(){
+
  let answer=document.getElementById("answer").value;
 
  if(!answer){
@@ -201,7 +283,6 @@ function nextQuestion(){
   return;
  }
 
- answers.push(answer);
  current++;
 
  if(current<questions.length){
@@ -214,14 +295,44 @@ function nextQuestion(){
 }
 
 function claimPrize(){
+
  document.getElementById("compliment").classList.add("hidden");
  document.getElementById("result").classList.remove("hidden");
 
- let audio=document.querySelector("audio");
- audio.play().catch(()=>{
-  alert("Surprise ready hai! Song play karne ke liye Play button dabao 😂");
- });
+ // Play song directly after button click
+ playSong();
+
 }
+
+function playSong(){
+
+ let song=document.getElementById("mySong");
+ let status=document.getElementById("status");
+
+ song.play().then(()=>{
+  status.innerText="😂😂 Sanchita ka special song playing!";
+ }).catch((error)=>{
+  status.innerText="Song play nahi hua. Neeche audio ke Play button ko dabao.";
+  console.log("Audio error:",error);
+ });
+
+}
+
+function pauseSong(){
+ let song=document.getElementById("mySong");
+ song.pause();
+ document.getElementById("status").innerText="Song paused 😂";
+}
+
+document.getElementById("mySong").addEventListener("error",()=>{
+ document.getElementById("status").innerText=
+ "MP3 file nahi mili! GitHub par filename aur folder check karo.";
+});
+
+document.getElementById("mySong").addEventListener("ended",()=>{
+ document.getElementById("status").innerText=
+ "Song finished! Sanchita Noobdi Noobdi! 😂";
+});
 
 </script>
 
